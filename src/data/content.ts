@@ -63,7 +63,7 @@ export const introCopy = {
   en: {
     label: 'Introduction',
     lines: [
-      'Based in Istanbul.',
+      'React Native and full-stack engineer based in Istanbul.',
       'I build production software for web, mobile, and automation — including Play Store, App Store, and n8n workflows.',
     ],
     meta: '3+ years · Appic Solutions',
@@ -71,7 +71,7 @@ export const introCopy = {
   tr: {
     label: 'Giriş',
     lines: [
-      'İstanbul merkezli.',
+      'İstanbul merkezli React Native ve full-stack yazılım mühendisi.',
       'Web, mobil ve otomasyon için üretim yazılımı geliştiriyorum — Play Store, App Store ve n8n iş akışları dahil.',
     ],
     meta: '3+ yıl · Appic Solutions',
@@ -327,12 +327,12 @@ export const aboutCopy = {
   en: {
     label: 'About',
     title: 'Production software, quietly.',
-    body: 'Syed Rameez Haider is a software engineer based in Istanbul, Türkiye, with 3+ years of experience building real production software across web, mobile, and backend systems.',
+    body: 'Syed Rameez Haider is a React, React Native, and full-stack software engineer based in Istanbul, Türkiye, with 3+ years building production web, mobile, backend, and n8n automation systems.',
   },
   tr: {
     label: 'Hakkında',
     title: 'Üretim yazılımı, sakin ve net.',
-    body: 'Syed Rameez Haider, İstanbul, Türkiye merkezli bir yazılım mühendisidir; web, mobil ve backend sistemlerinde 3+ yıllık üretim yazılımı deneyimine sahiptir.',
+    body: 'Syed Rameez Haider, İstanbul merkezli React, React Native ve full-stack yazılım mühendisidir; 3+ yıldır üretim web, mobil, backend ve n8n otomasyon sistemleri geliştirmektedir.',
   },
 } as const
 

@@ -4,11 +4,18 @@ import { useEffect } from 'react'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import type { Locale } from '@/data/content'
 import { LanguageProvider } from '@/components/providers/LanguageProvider'
 import { CustomCursor } from '@/components/ui/CustomCursor'
 import { setSmoothScroller } from '@/lib/scrollToSection'
 
-export function AppProviders({ children }: { children: React.ReactNode }) {
+export function AppProviders({
+  locale,
+  children,
+}: {
+  locale: Locale
+  children: React.ReactNode
+}) {
   useEffect(() => {
     if (window.location.hash) {
       history.replaceState(null, '', window.location.pathname + window.location.search)
@@ -44,7 +51,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   }, [])
 
   return (
-    <LanguageProvider>
+    <LanguageProvider locale={locale}>
       <CustomCursor />
       {children}
     </LanguageProvider>

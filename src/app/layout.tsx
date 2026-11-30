@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Syne, Sora, JetBrains_Mono } from 'next/font/google'
-import { AppProviders } from '@/components/providers/AppProviders'
+import { getSiteUrl } from '@/lib/site'
 import './globals.css'
 
 const syne = Syne({
@@ -22,9 +22,7 @@ const jetbrains = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Syed Rameez Haider — Software Engineer',
-  description:
-    'Software engineer based in Istanbul, Türkiye. Building web, mobile, and backend systems with 3+ years of experience.',
+  metadataBase: new URL(getSiteUrl()),
   icons: {
     icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
     apple: [{ url: '/apple-icon.svg', type: 'image/svg+xml' }],
@@ -39,13 +37,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${syne.variable} ${sora.variable} ${jetbrains.variable}`}
     >
       <body>
-        <AppProviders>
-          <div className="noise-veil" aria-hidden="true" />
-          <div className="site-shell">{children}</div>
-        </AppProviders>
+        <div className="noise-veil" aria-hidden="true" />
+        <div className="site-shell">{children}</div>
       </body>
     </html>
   )

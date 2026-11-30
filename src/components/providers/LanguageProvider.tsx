@@ -4,11 +4,13 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
-  useState,
   type ReactNode,
 } from 'react'
+import { useRouter } from 'next/navigation'
 import type { Locale } from '@/data/content'
+import { localePath } from '@/lib/site'
 
 type LanguageContextValue = {
   locale: Locale
@@ -18,16 +20,34 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocale] = useState<Locale>('en')
+export function LanguageProvider({
+  locale,
+  children,
+}: {
+  locale: Locale
+  children: ReactNode
+}) {
+  const router = useRouter()
+
+  useEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
+
+  const setLocale = useCallback(
+    (next: Locale) => {
+      if (next === locale) return
+      router.push(localePath(next))
+    },
+    [locale, router],
+  )
 
   const toggleLocale = useCallback(() => {
-    setLocale((prev) => (prev === 'en' ? 'tr' : 'en'))
-  }, [])
+    setLocale(locale === 'en' ? 'tr' : 'en')
+  }, [locale, setLocale])
 
   const value = useMemo(
     () => ({ locale, setLocale, toggleLocale }),
-    [locale, toggleLocale],
+    [locale, setLocale, toggleLocale],
   )
 
   return (

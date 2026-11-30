@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import Link from 'next/link'
 import { nav, profile } from '@/data/content'
 import { useLanguage } from '@/components/providers/LanguageProvider'
 import { scrollToSection } from '@/lib/scrollToSection'
+import { localePath } from '@/lib/site'
 
 export function Navigation() {
-  const { locale, setLocale } = useLanguage()
+  const { locale } = useLanguage()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
@@ -66,11 +68,11 @@ export function Navigation() {
                 {link.label}
               </button>
             ))}
-            <LocaleToggle locale={locale} setLocale={setLocale} />
+            <LocaleToggle locale={locale} />
           </nav>
 
           <div className="flex items-center gap-3 md:hidden">
-            <LocaleToggle locale={locale} setLocale={setLocale} />
+            <LocaleToggle locale={locale} />
             <button
               type="button"
               className="flex h-11 w-11 items-center justify-center"
@@ -130,38 +132,32 @@ export function Navigation() {
   )
 }
 
-function LocaleToggle({
-  locale,
-  setLocale,
-}: {
-  locale: 'en' | 'tr'
-  setLocale: (l: 'en' | 'tr') => void
-}) {
+function LocaleToggle({ locale }: { locale: 'en' | 'tr' }) {
   return (
     <div
       className="flex items-center gap-1 font-[family-name:var(--font-mono)] text-[0.65rem] tracking-[0.12em]"
       role="group"
       aria-label="Language"
     >
-      <button
-        type="button"
+      <Link
+        href={localePath('en')}
+        hrefLang="en"
         className={locale === 'en' ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]'}
-        onClick={() => setLocale('en')}
-        aria-pressed={locale === 'en'}
+        aria-current={locale === 'en' ? 'page' : undefined}
       >
         EN
-      </button>
+      </Link>
       <span className="text-[var(--color-faint)]" aria-hidden="true">
         /
       </span>
-      <button
-        type="button"
+      <Link
+        href={localePath('tr')}
+        hrefLang="tr"
         className={locale === 'tr' ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]'}
-        onClick={() => setLocale('tr')}
-        aria-pressed={locale === 'tr'}
+        aria-current={locale === 'tr' ? 'page' : undefined}
       >
         TR
-      </button>
+      </Link>
     </div>
   )
 }
