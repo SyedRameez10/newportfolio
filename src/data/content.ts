@@ -23,40 +23,39 @@ export const profile = {
 
 export const nav = {
   en: [
-    { label: 'Work', href: '#work' },
-    { label: 'About', href: '#about' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Work', id: 'work' },
+    { label: 'About', id: 'about' },
+    { label: 'Experience', id: 'experience' },
+    { label: 'Contact', id: 'contact' },
   ],
   tr: [
-    { label: 'İşler', href: '#work' },
-    { label: 'Hakkında', href: '#about' },
-    { label: 'Deneyim', href: '#experience' },
-    { label: 'İletişim', href: '#contact' },
+    { label: 'İşler', id: 'work' },
+    { label: 'Hakkında', id: 'about' },
+    { label: 'Deneyim', id: 'experience' },
+    { label: 'İletişim', id: 'contact' },
   ],
 } as const
 
 export const heroCopy = {
   en: {
-    role: 'Software Engineer',
-    location: 'Istanbul, Türkiye',
-    headline: 'I design and ship software for web, mobile, and backend systems.',
+    role: 'Software Engineer · Istanbul',
+    headline: 'Production software for web, mobile, and systems.',
     supporting:
-      'Production-minded engineering across applications, APIs, release pipelines, and automation.',
-    ctaPrimary: 'View work',
+      '3+ years shipping React, React Native, APIs, store releases, and n8n.',
+    ctaPrimary: 'See selected work',
     ctaSecondary: 'Contact',
-    available: 'Available for projects',
+    available: 'Open for projects',
+    scroll: 'Scroll',
   },
   tr: {
-    role: 'Yazılım Mühendisi',
-    location: 'İstanbul, Türkiye',
-    headline:
-      'Web, mobil ve backend sistemleri için yazılım tasarlıyor ve yayınlıyorum.',
+    role: 'Yazılım Mühendisi · İstanbul',
+    headline: 'Web, mobil ve sistemler için üretim yazılımı.',
     supporting:
-      'Uygulamalar, API’ler, yayın süreçleri ve otomasyon boyunca üretim odaklı mühendislik.',
-    ctaPrimary: 'İşlere bak',
+      '3+ yıl React, React Native, API’ler, mağaza yayınları ve n8n.',
+    ctaPrimary: 'Seçili işlere bak',
     ctaSecondary: 'İletişim',
-    available: 'Projeler için müsait',
+    available: 'Projeler için açık',
+    scroll: 'Kaydır',
   },
 } as const
 
@@ -64,22 +63,18 @@ export const introCopy = {
   en: {
     label: 'Introduction',
     lines: [
-      'Software engineer based in Istanbul.',
-      'I build web apps, mobile apps, and backend systems —',
-      'including Play Store and App Store releases,',
-      'plus n8n workflow automation.',
+      'Based in Istanbul.',
+      'I build production software for web, mobile, and automation — including Play Store, App Store, and n8n workflows.',
     ],
-    meta: '3+ years professional experience',
+    meta: '3+ years · Appic Solutions',
   },
   tr: {
     label: 'Giriş',
     lines: [
-      'İstanbul merkezli yazılım mühendisi.',
-      'Web uygulamaları, mobil uygulamalar ve backend sistemleri geliştiriyorum —',
-      'Play Store ve App Store yayınları dahil,',
-      'ayrıca n8n ile iş akışı otomasyonu.',
+      'İstanbul merkezli.',
+      'Web, mobil ve otomasyon için üretim yazılımı geliştiriyorum — Play Store, App Store ve n8n iş akışları dahil.',
     ],
-    meta: '3+ yıl profesyonel deneyim',
+    meta: '3+ yıl · Appic Solutions',
   },
 } as const
 

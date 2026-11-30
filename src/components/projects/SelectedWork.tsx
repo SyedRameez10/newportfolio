@@ -85,12 +85,11 @@ export function SelectedWork() {
             <article
               key={project.id}
               data-work-panel
-              className="group overflow-hidden border border-[var(--color-line)] bg-[var(--color-bg-elevated)] transition-[border-color,box-shadow] duration-300 hover:border-[rgba(200,245,71,0.35)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
+              className="group overflow-hidden border border-[var(--color-line)] bg-[var(--color-bg-elevated)] transition-[border-color] duration-300 hover:border-[rgba(240,240,236,0.22)]"
             >
               <div className="grid min-w-0 md:grid-cols-2">
-                {/* Media */}
                 <div
-                  className={`relative min-h-[240px] min-w-0 overflow-hidden bg-[#090909] md:min-h-[340px] ${
+                  className={`relative min-h-[260px] min-w-0 overflow-hidden bg-[#090909] md:min-h-[380px] ${
                     flip ? 'md:order-2' : ''
                   }`}
                 >
@@ -99,22 +98,21 @@ export function SelectedWork() {
                     alt={project.title[locale]}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                     placeholder="blur"
                     priority={i === 0}
                   />
                   <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--color-bg)]/65 via-transparent to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--color-bg)]/55 via-transparent to-transparent"
                     aria-hidden="true"
                   />
-                  <div className="absolute left-4 top-4 z-[1] border border-[var(--color-line)] bg-[rgba(5,5,5,0.75)] px-2.5 py-1 font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.14em] text-[var(--color-accent)] backdrop-blur-sm">
+                  <div className="absolute left-4 top-4 z-[1] border border-[var(--color-line)] bg-[rgba(5,5,5,0.78)] px-2.5 py-1 font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.14em] text-[var(--color-muted)] backdrop-blur-sm">
                     {project.index} · {project.category[locale]}
                   </div>
                 </div>
 
-                {/* Copy */}
                 <div
-                  className={`flex min-w-0 flex-col justify-center px-5 py-7 sm:px-7 md:px-9 md:py-10 ${
+                  className={`flex min-w-0 flex-col justify-center px-6 py-8 sm:px-8 md:px-10 md:py-12 ${
                     flip ? 'md:order-1' : ''
                   }`}
                 >
@@ -122,15 +120,15 @@ export function SelectedWork() {
                     Project {project.index}
                   </p>
 
-                  <h3 className="mt-3 max-w-md font-[family-name:var(--font-display)] text-[clamp(1.5rem,3vw,2.1rem)] font-bold leading-[1.2] tracking-tight text-[var(--color-fg)]">
+                  <h3 className="mt-4 max-w-md font-[family-name:var(--font-display)] text-[clamp(1.55rem,3.1vw,2.2rem)] font-bold leading-[1.18] tracking-tight text-[var(--color-fg)]">
                     {project.title[locale]}
                   </h3>
 
-                  <p className="mt-4 max-w-md text-[0.92rem] leading-relaxed text-[var(--color-muted)]">
+                  <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed text-[var(--color-muted)]">
                     {project.summary[locale]}
                   </p>
 
-                  <ul className="mt-6 flex flex-wrap gap-2">
+                  <ul className="mt-7 flex flex-wrap gap-2">
                     {project.stack.map((item) => (
                       <li
                         key={item}
@@ -141,7 +139,7 @@ export function SelectedWork() {
                     ))}
                   </ul>
 
-                  <div className="mt-8">
+                  <div className="mt-9">
                     {project.links.live ? (
                       <a
                         href={project.links.live}

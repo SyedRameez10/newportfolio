@@ -6,8 +6,15 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { LanguageProvider } from '@/components/providers/LanguageProvider'
 import { CustomCursor } from '@/components/ui/CustomCursor'
+import { setSmoothScroller } from '@/lib/scrollToSection'
 
 export function AppProviders({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search)
+    }
+  }, [])
+
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
 
@@ -19,6 +26,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       smoothWheel: true,
     })
 
+    setSmoothScroller(lenis)
     lenis.on('scroll', ScrollTrigger.update)
 
     let rafId = 0
@@ -30,6 +38,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 
     return () => {
       cancelAnimationFrame(rafId)
+      setSmoothScroller(null)
       lenis.destroy()
     }
   }, [])

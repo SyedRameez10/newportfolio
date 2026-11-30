@@ -1,160 +1,247 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { heroCopy, profile } from '@/data/content'
 import { useLanguage } from '@/components/providers/LanguageProvider'
-import { HeroStage } from '@/components/hero/HeroStage'
+import { scrollToSection } from '@/lib/scrollToSection'
 
 export function Hero() {
   const { locale } = useLanguage()
   const copy = heroCopy[locale]
   const rootRef = useRef<HTMLElement>(null)
-  const glowRef = useRef<HTMLDivElement>(null)
+  const ghostRef = useRef<HTMLParagraphElement>(null)
+  const ghostParallaxRef = useRef<HTMLDivElement>(null)
   const lineRef = useRef<HTMLDivElement>(null)
+  const [ready, setReady] = useState(false)
 
   useEffect(() => {
+    setReady(true)
+  }, [])
+
+  useEffect(() => {
+    if (!ready) return
     const root = rootRef.current
     if (!root) return
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const ctx = gsap.context(() => {
-      if (!reduced) {
-        gsap.fromTo(
-          '[data-hero-animate]',
-          { y: 36, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 1,
-            stagger: 0.1,
-            ease: 'power3.out',
-            delay: 0.15,
-          },
-        )
+    const nameLines = root.querySelectorAll<HTMLElement>('[data-hero-name]')
+    const rest = root.querySelectorAll<HTMLElement>('[data-hero-rest]')
 
-        gsap.fromTo(
+    const showAll = () => {
+      nameLines.forEach((el) => {
+        el.style.opacity = '1'
+        el.style.transform = 'none'
+      })
+      rest.forEach((el) => {
+        el.style.opacity = '1'
+        el.style.transform = 'none'
+      })
+      if (lineRef.current) lineRef.current.style.transform = 'none'
+      if (ghostRef.current) ghostRef.current.style.opacity = '1'
+    }
+
+    if (reduced) {
+      showAll()
+      return
+    }
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        onComplete: showAll,
+      })
+
+      tl.fromTo(
+        nameLines,
+        { y: 44, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          stagger: 0.11,
+          clearProps: 'transform',
+        },
+      )
+
+      if (lineRef.current) {
+        tl.fromTo(
           lineRef.current,
           { scaleX: 0 },
-          { scaleX: 1, duration: 1.2, ease: 'power3.inOut', delay: 0.45 },
+          {
+            scaleX: 1,
+            duration: 0.85,
+            ease: 'power3.inOut',
+            clearProps: 'transform',
+          },
+          '-=0.5',
+        )
+      }
+
+      tl.fromTo(
+        rest,
+        { y: 16, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.05,
+          clearProps: 'transform',
+        },
+        '-=0.4',
+      )
+
+      if (ghostRef.current) {
+        gsap.fromTo(
+          ghostRef.current,
+          { opacity: 0 },
+          { opacity: 1, duration: 1.4, ease: 'power2.out', delay: 0.15 },
         )
       }
     }, root)
 
-    return () => ctx.revert()
-  }, [locale])
+    return () => {
+      ctx.revert()
+      showAll()
+    }
+  }, [locale, ready])
 
   useEffect(() => {
+    if (!ready) return
     const root = rootRef.current
-    const glow = glowRef.current
-    if (!root || !glow) return
+    const layer = ghostParallaxRef.current
+    if (!root || !layer) return
 
-    const fine = window.matchMedia('(pointer: fine)').matches
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!fine || reduced) return
+    if (reduced) return
 
-    const onMove = (e: MouseEvent) => {
+    let raf = 0
+    let targetX = 0
+    let targetY = 0
+    let currentX = 0
+    let currentY = 0
+
+    const onMove = (e: PointerEvent) => {
       const rect = root.getBoundingClientRect()
-      const x = (e.clientX - rect.left) / rect.width - 0.5
-      const y = (e.clientY - rect.top) / rect.height - 0.5
-      gsap.to(glow, {
-        x: x * 60,
-        y: y * 40,
-        duration: 0.8,
-        ease: 'power2.out',
-      })
+      const nx = (e.clientX - rect.left) / rect.width - 0.5
+      const ny = (e.clientY - rect.top) / rect.height - 0.5
+      targetX = nx * 28
+      targetY = ny * 16
     }
 
-    root.addEventListener('mousemove', onMove)
-    return () => root.removeEventListener('mousemove', onMove)
-  }, [])
+    const tick = () => {
+      currentX += (targetX - currentX) * 0.06
+      currentY += (targetY - currentY) * 0.06
+      layer.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`
+      raf = requestAnimationFrame(tick)
+    }
+
+    root.addEventListener('pointermove', onMove)
+    raf = requestAnimationFrame(tick)
+
+    return () => {
+      root.removeEventListener('pointermove', onMove)
+      cancelAnimationFrame(raf)
+    }
+  }, [ready, locale])
+
+  const nameParts = profile.fullName.split(' ')
+  const firstLine = nameParts[0] ?? profile.fullName
+  const secondLine = nameParts.slice(1).join(' ')
 
   return (
     <section
       id="top"
       ref={rootRef}
-      className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden pb-12 pt-28 md:pb-20 md:pt-32"
+      className="relative flex flex-col justify-start overflow-hidden pb-14 pt-[5.5rem] md:min-h-[100dvh] md:justify-center md:pb-12 md:pt-28"
     >
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_55%_at_70%_20%,rgba(240,240,236,0.06),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_10%_90%,rgba(240,240,236,0.03),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_55%,var(--color-bg)_100%)]" />
+        <div
+          ref={ghostParallaxRef}
+          className="absolute -right-[12%] top-[42%] will-change-transform md:-right-[2%] md:top-[12%]"
+        >
+          <p
+            ref={ghostRef}
+            className="select-none font-[family-name:var(--font-display)] text-[clamp(4.25rem,18vw,15rem)] font-bold leading-none tracking-[-0.06em] text-[rgba(240,240,236,0.03)] md:text-[rgba(240,240,236,0.045)]"
+          >
+            ISTANBUL
+          </p>
+        </div>
+      </div>
+
+      <div className="relative z-[1] mx-auto w-full max-w-7xl px-[var(--spacing-gutter)]">
+        <p
+          data-hero-rest
+          className="font-[family-name:var(--font-mono)] text-[0.68rem] uppercase tracking-[0.18em] text-[var(--color-muted)]"
+        >
+          {copy.role}
+          <span className="mx-2 text-[var(--color-faint)]">·</span>
+          {copy.available}
+        </p>
+
+        <h1 className="display mt-4 max-w-[14ch] text-[clamp(2.85rem,11vw,7.25rem)] text-[var(--color-fg)] md:mt-8">
+          <span data-hero-name className="block">
+            {firstLine}
+          </span>
+          {secondLine ? (
+            <span data-hero-name className="block">
+              {secondLine}
+            </span>
+          ) : null}
+        </h1>
+
+        <div
+          ref={lineRef}
+          className="my-5 h-px w-20 origin-left bg-[var(--color-fg)]/30 md:my-8 md:w-28"
+          aria-hidden="true"
+        />
+
+        <p
+          data-hero-rest
+          className="max-w-xl font-[family-name:var(--font-display)] text-[clamp(1.15rem,2.4vw,1.65rem)] font-semibold leading-snug tracking-tight text-[var(--color-fg)]"
+        >
+          {copy.headline}
+        </p>
+
+        <p
+          data-hero-rest
+          className="mt-4 max-w-md text-sm leading-relaxed text-[var(--color-muted)] md:text-[0.95rem]"
+        >
+          {copy.supporting}
+        </p>
+
+        <div
+          data-hero-rest
+          className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 md:mt-10"
+        >
+          <button
+            type="button"
+            onClick={() => scrollToSection('work')}
+            className="inline-flex min-h-12 items-center justify-center bg-[var(--color-accent)] px-7 text-sm font-medium text-[var(--color-bg)] transition hover:bg-[var(--color-fg)]"
+          >
+            {copy.ctaPrimary}
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollToSection('contact')}
+            className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.14em] text-[var(--color-muted)] transition hover:text-[var(--color-fg)]"
+          >
+            {copy.ctaSecondary} →
+          </button>
+        </div>
+      </div>
+
       <div
-        ref={glowRef}
-        className="pointer-events-none absolute -right-10 top-20 h-[48vw] w-[48vw] max-h-[520px] max-w-[520px] rounded-full bg-[radial-gradient(circle,rgba(200,245,71,0.18),transparent_65%)] md:right-[4%] md:top-[12%]"
-        aria-hidden="true"
-      />
-
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-[var(--spacing-gutter)] md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-12 lg:gap-16">
-        <div>
-          <div
-            data-hero-animate
-            className="mb-6 flex flex-wrap items-center gap-3 md:mb-8"
-          >
-            <span className="inline-flex items-center gap-2 border border-[var(--color-line)] bg-[var(--color-bg-elevated)] px-3 py-1.5 font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.14em] text-[var(--color-muted)]">
-              <span
-                className="size-1.5 rounded-full bg-[var(--color-accent)]"
-                aria-hidden="true"
-              />
-              {copy.available}
-            </span>
-            <span className="section-label !normal-case !tracking-[0.1em]">
-              {copy.location}
-            </span>
-          </div>
-
-          <p
-            data-hero-animate
-            className="mb-4 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.18em] text-[var(--color-muted)] md:text-sm"
-          >
-            {copy.role}
-          </p>
-
-          <h1
-            data-hero-animate
-            className="display max-w-[12ch] text-[clamp(2.6rem,8.5vw,5.75rem)] text-[var(--color-fg)]"
-          >
-            {profile.fullName}
-          </h1>
-
-          <div
-            ref={lineRef}
-            className="my-6 h-px w-full origin-left bg-[var(--color-line)] md:my-8 md:max-w-lg"
-            aria-hidden="true"
-          />
-
-          <p
-            data-hero-animate
-            className="max-w-xl font-[family-name:var(--font-display)] text-[clamp(1.1rem,2.4vw,1.55rem)] font-semibold leading-snug tracking-tight text-[var(--color-fg)]"
-          >
-            {copy.headline}
-          </p>
-
-          <p
-            data-hero-animate
-            className="mt-4 max-w-md text-sm leading-relaxed text-[var(--color-muted)] md:text-base"
-          >
-            {copy.supporting}
-          </p>
-
-          <div
-            data-hero-animate
-            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-          >
-            <a
-              href="#work"
-              className="inline-flex min-h-12 items-center justify-center bg-[var(--color-fg)] px-6 text-sm font-medium text-[var(--color-bg)] transition hover:bg-[var(--color-accent)]"
-            >
-              {copy.ctaPrimary}
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex min-h-12 items-center justify-center border border-[var(--color-line)] px-6 text-sm font-medium text-[var(--color-fg)] transition hover:border-[var(--color-fg)]"
-            >
-              {copy.ctaSecondary}
-            </a>
-          </div>
-        </div>
-
-        <div data-hero-animate>
-          <HeroStage />
-        </div>
+        data-hero-rest
+        className="relative z-[1] mx-auto mt-10 hidden w-full max-w-7xl items-center gap-4 px-[var(--spacing-gutter)] md:mt-12 md:flex lg:mt-14"
+      >
+        <div className="h-px flex-1 bg-[var(--color-line)]" aria-hidden="true" />
+        <p className="font-[family-name:var(--font-mono)] text-[0.62rem] uppercase tracking-[0.2em] text-[var(--color-faint)]">
+          {copy.scroll}
+        </p>
       </div>
     </section>
   )

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { nav, profile } from '@/data/content'
 import { useLanguage } from '@/components/providers/LanguageProvider'
+import { scrollToSection } from '@/lib/scrollToSection'
 
 export function Navigation() {
   const { locale, setLocale } = useLanguage()
@@ -11,6 +12,11 @@ export function Navigation() {
   const [open, setOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
   const links = nav[locale]
+
+  const goTo = (id: string) => {
+    setOpen(false)
+    scrollToSection(id)
+  }
 
   useEffect(() => {
     setMounted(true)
@@ -40,23 +46,25 @@ export function Navigation() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-[var(--spacing-gutter)] py-4 md:py-5">
-          <a
-            href="#top"
+          <button
+            type="button"
             className="font-[family-name:var(--font-display)] text-sm font-bold tracking-tight md:text-base"
-            onClick={() => setOpen(false)}
+            onClick={() => goTo('top')}
           >
-            {profile.fullName}
-          </a>
+            {profile.shortName}
+            <span className="text-[var(--color-muted)]">.</span>
+          </button>
 
           <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
             {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
+              <button
+                type="button"
+                key={link.id}
                 className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--color-muted)] transition-colors hover:text-[var(--color-fg)]"
+                onClick={() => goTo(link.id)}
               >
                 {link.label}
-              </a>
+              </button>
             ))}
             <LocaleToggle locale={locale} setLocale={setLocale} />
           </nav>
@@ -102,14 +110,14 @@ export function Navigation() {
           >
             <nav className="flex flex-1 flex-col justify-center gap-2">
               {links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="display text-[clamp(2.5rem,12vw,3.75rem)]"
-                  onClick={() => setOpen(false)}
+                <button
+                  type="button"
+                  key={link.id}
+                  className="display text-left text-[clamp(2.5rem,12vw,3.75rem)]"
+                  onClick={() => goTo(link.id)}
                 >
                   {link.label}
-                </a>
+                </button>
               ))}
             </nav>
             <p className="font-[family-name:var(--font-mono)] text-xs tracking-wider text-[var(--color-muted)]">

@@ -71,7 +71,7 @@
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.045;
+  opacity: 0.028;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px;
@@ -81,8 +81,8 @@
   position: relative;
   min-height: 100dvh;
   background:
-    radial-gradient(ellipse 80% 50% at 70% -10%, rgba(200, 245, 71, 0.06), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 10% 30%, rgba(240, 240, 236, 0.03), transparent 50%),
+    radial-gradient(ellipse 70% 45% at 80% -5%, rgba(240, 240, 236, 0.035), transparent 55%),
+    radial-gradient(ellipse 50% 35% at 5% 40%, rgba(240, 240, 236, 0.02), transparent 50%),
     var(--color-bg);
 }
 
@@ -92,7 +92,7 @@
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-muted);
 }
 
 .display {
@@ -126,15 +126,15 @@
 }
 
 .cursor-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   background: var(--color-fg);
 }
 
 .cursor-ring {
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(240, 240, 236, 0.55);
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(240, 240, 236, 0.4);
   transition:
     width 0.25s ease,
     height 0.25s ease,
@@ -143,9 +143,9 @@
 }
 
 .cursor-ring.is-hover {
-  width: 64px;
-  height: 64px;
-  border-color: var(--color-accent);
+  width: 44px;
+  height: 44px;
+  border-color: rgba(200, 245, 71, 0.7);
 }
 
 @media (pointer: coarse), (max-width: 767px) {

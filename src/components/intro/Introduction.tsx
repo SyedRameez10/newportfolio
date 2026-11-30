@@ -16,23 +16,28 @@ export function Introduction() {
       className="border-t border-[var(--color-line)] py-[var(--spacing-section)]"
     >
       <div className="mx-auto max-w-7xl px-[var(--spacing-gutter)]">
-        <p data-reveal className="section-label mb-8">
+        <p data-reveal className="section-label mb-10">
           {copy.label}
         </p>
-        <div className="max-w-4xl space-y-2 md:space-y-3">
-          {copy.lines.map((line) => (
-            <p
-              key={line}
-              data-reveal
-              className="display text-[clamp(1.6rem,4.5vw,3.25rem)] text-[var(--color-fg)]"
-            >
-              {line}
-            </p>
-          ))}
+
+        <div className="max-w-3xl">
+          <p
+            data-reveal
+            className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-[1.15] tracking-tight text-[var(--color-fg)]"
+          >
+            {copy.lines[0]}
+          </p>
+          <p
+            data-reveal
+            className="mt-6 text-[clamp(1.05rem,2vw,1.25rem)] leading-relaxed text-[var(--color-muted)]"
+          >
+            {copy.lines[1]}
+          </p>
         </div>
+
         <p
           data-reveal
-          className="mt-10 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.16em] text-[var(--color-accent)]"
+          className="mt-12 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.16em] text-[var(--color-faint)]"
         >
           {copy.meta}
         </p>
